@@ -336,6 +336,18 @@ function createDeadlineInput(task) {
 
 function render() {
   list.innerHTML = "";
+
+  const header = document.createElement("li");
+  header.className = "task-table-header";
+  header.innerHTML = `
+    <span></span>
+    <span>TASK</span>
+    <span>CATEGORY</span>
+    <span>DEADLINE</span>
+    <span>🗑</span>
+  `;
+  list.appendChild(header);
+
   const visible = getVisibleTasks();
 
   visible.forEach((task) => {
@@ -347,22 +359,10 @@ function render() {
       (hasMemo(task) ? " has-memo" : "");
     li.dataset.id = task.id;
 
-    const row = document.createElement("div");
-    row.className = "task-row";
-
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "task-check";
     checkbox.checked = task.done;
-    checkbox.setAttribute(
-      "aria-label",
-      task.done
-        ? `Mark "${task.text}" incomplete`
-        : `Mark "${task.text}" complete`
-    );
-
-    const content = document.createElement("div");
-    content.className = "task-content";
 
     const label = document.createElement("span");
     label.className = "task-label";
@@ -371,16 +371,20 @@ function render() {
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.className = "task-delete";
-    deleteBtn.setAttribute("aria-label", `Delete "${task.text}"`);
-    deleteBtn.textContent = "×";
+    deleteBtn.textContent = "🗑";
 
     checkbox.addEventListener("change", () => toggleTask(task.id));
     label.addEventListener("click", () => toggleTask(task.id));
     deleteBtn.addEventListener("click", () => deleteTask(task.id));
 
-    content.append(label, createCategorySelect(task), createDeadlineInput(task));
-    row.append(checkbox, content, deleteBtn);
-    li.append(row, createMemoSection(task));
+    li.append(
+      checkbox,
+      label,
+      createCategorySelect(task),
+      createDeadlineInput(task),
+      deleteBtn
+    );
+
     list.appendChild(li);
   });
 
