@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="today-date" id="today-date"></p>
+        <h1 id="page-title">Tasks</h1>
+        <p class="subtitle" id="task-count">0 tasks</p>
+      </header>
+
+      <section class="editor" id="editor">
+        <form class="add-form" id="add-form" autocomplete="off">
+          <div class="add-form-row">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Add a task…"
+              aria-label="New task"
+              maxlength="200"
+            />
+            <button type="submit" aria-label="Add task">Add</button>
+          </div>
+          <div class="add-form-meta">
+            <label class="field-label" for="task-category">Category</label>
+            <select id="task-category" class="category-select" aria-label="Category"></select>
+            <button
+              type="button"
+              class="manage-btn"
+              id="manage-categories-btn"
+              aria-haspopup="dialog"
+            >
+              Manage
+            </button>
+          </div>
+          <div class="add-form-meta">
+            <label class="field-label" for="task-deadline">Deadline</label>
+            <input
+              type="date"
+              id="task-deadline"
+              class="date-input"
+              aria-label="Deadline date"
+            />
+          </div>
+          <label class="field-label field-label--block" for="task-memo">Memo</label>
+          <textarea
+            id="task-memo"
+            class="memo-input"
+            placeholder="Memo (optional)"
+            rows="2"
+            maxlength="500"
+            aria-label="Task memo"
+          ></textarea>
+        </form>
+        <hr class="section-divider" aria-hidden="true" />
+      </section>
+
+      <div class="task-toolbar" id="task-toolbar">
+        <label class="field-label" for="sort-select">Sort by</label>
+        <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+          <option value="deadline-asc">Deadline (soonest)</option>
+          <option value="deadline-desc">Deadline (latest)</option>
+          <option value="category-asc">Category (A–Z)</option>
+          <option value="title-asc">Title (A–Z)</option>
+          <option value="created-desc">Recently added</option>
+          <option value="created-asc">Oldest first</option>
+        </select>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+      <p class="empty" id="empty-state">No tasks yet. Add one above.</p>
+
+      <nav class="view-nav">
+        <button type="button" class="view-btn" id="show-completed-btn">
+          Show completed tasks
+        </button>
+        <button type="button" class="view-btn hidden" id="show-active-btn">
+          Back to active tasks
+        </button>
+      </nav>
+    </main>
+
+    <div class="modal hidden" id="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h2 class="modal-title" id="category-modal-title">Manage categories</h2>
+          <button type="button" class="modal-close" id="close-category-modal" aria-label="Close">×</button>
+        </header>
+        <ul class="category-manage-list" id="category-manage-list"></ul>
+        <form class="add-category-form" id="add-category-form">
+          <input
+            type="text"
+            id="new-category-input"
+            placeholder="New category name"
+            maxlength="40"
+            aria-label="New category name"
+          />
+          <button type="submit">Add</button>
+        </form>
+        <p class="modal-hint" id="category-modal-error" role="alert"></p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
