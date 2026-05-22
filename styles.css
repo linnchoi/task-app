@@ -767,3 +767,144 @@ body.modal-open {
     border-radius: var(--radius);
   }
 }
+/* ===== Final Gray Spreadsheet UI ===== */
+
+body {
+  background: #f7f7f7 !important;
+  color: #222 !important;
+}
+
+.app {
+  max-width: 1200px !important;
+  padding: 16px !important;
+}
+
+.editor {
+  background: #cfcfcf !important;
+  border: 1px solid #b8b8b8 !important;
+  border-radius: 8px !important;
+  padding: 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.add-form {
+  gap: 10px !important;
+}
+
+.add-form input,
+.add-form select,
+.add-form textarea,
+.add-form button,
+.sort-select,
+.manage-btn {
+  background: #ffffff !important;
+  color: #111 !important;
+  border: 1px solid #d6d6d6 !important;
+  border-radius: 6px !important;
+  min-height: 34px !important;
+  font-size: 13px !important;
+  padding: 6px 10px !important;
+}
+
+.add-form button {
+  background: #1f2933 !important;
+  color: #fff !important;
+  border-color: #1f2933 !important;
+}
+
+.memo-input {
+  min-height: 56px !important;
+}
+
+.section-divider {
+  background: #9f9f9f !important;
+  margin: 12px 0 !important;
+}
+
+.task-list::before {
+  content: "TASK LISTS";
+  display: block;
+  padding: 14px 18px;
+  font-size: 18px;
+  font-weight: 700;
+  background: #ffffff;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.task-list {
+  background: #ffffff !important;
+  border: 1px solid #dcdcdc !important;
+  border-radius: 8px !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+.task-item {
+  background: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  border-radius: 0 !important;
+  padding: 4px 8px !important;
+  gap: 0 !important;
+}
+
+.task-row {
+  display: grid !important;
+  grid-template-columns: 22px 1fr 26px !important;
+  gap: 6px !important;
+  align-items: center !important;
+  min-height: 30px !important;
+}
+
+.task-content {
+  display: grid !important;
+  grid-template-columns: 1fr 100px 105px !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+
+.task-label {
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  padding: 0 !important;
+}
+
+.task-category,
+.task-deadline {
+  background: #fafafa !important;
+  border: 1px solid #ddd !important;
+  border-radius: 3px !important;
+  min-height: 24px !important;
+  font-size: 12px !important;
+  padding: 2px 5px !important;
+}
+
+.task-check {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+}
+
+.task-delete {
+  min-width: 22px !important;
+  min-height: 22px !important;
+  font-size: 14px !important;
+}
+
+.task-memo {
+  padding-left: 28px !important;
+  margin-top: 4px !important;
+}
+
+.task-memo-input {
+  background: #fafafa !important;
+  min-height: 36px !important;
+  font-size: 12px !important;
+  padding: 5px !important;
+}
+
+.empty {
+  background: #ffffff !important;
+  color: #6b7280 !important;
+}
